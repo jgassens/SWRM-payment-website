@@ -100,6 +100,11 @@ export default function App() {
     return <AdminApp appBase={appBase} Header={ConferenceHeader} />;
   }
 
+  // SWRM 2026 is over and sponsorship sales are closed. Every visitor except the
+  // admin page now sees the closed notice; the storefront below is kept only so
+  // it can be restored by deleting this line.
+  return <SalesClosed isEmbedMode={isEmbedMode} />;
+
   if (checkoutResult === "success" || currentRoute.endsWith("/success")) {
     return <CheckoutResult status="success" isDemoMode={isDemoMode} isEmbedMode={isEmbedMode} />;
   }
@@ -1425,6 +1430,36 @@ function Deadlines() {
         ))}
       </div>
     </section>
+  );
+}
+
+function SalesClosed({ isEmbedMode = false }) {
+  return (
+    <div className={"app-shell result-shell " + (isEmbedMode ? "embed-shell" : "")}>
+      {isEmbedMode ? null : (
+        <header>
+          <div className="masthead">
+            <div className="masthead-inner closed-masthead">
+              <img
+                className="conference-logo"
+                src={logoUrl}
+                alt="SWRM 2026 Chemistry at the Intersection of Energy, Sustainability and Biology"
+              />
+            </div>
+          </div>
+        </header>
+      )}
+      <main className="page">
+        <section className="intro-panel result-panel">
+          <div className="accent-rule" aria-hidden="true" />
+          <div className="intro-copy">
+            <p className="section-label">American Chemical Society Southwest Regional Meeting</p>
+            <h1>SWRM 2026 sponsorship sales are closed.</h1>
+            <p>Thank you to every sponsor and exhibitor who supported the meeting.</p>
+          </div>
+        </section>
+      </main>
+    </div>
   );
 }
 

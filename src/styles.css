@@ -127,6 +127,11 @@ button:disabled {
   gap: 24px;
 }
 
+.closed-masthead {
+  grid-template-columns: 1fr;
+  justify-items: center;
+}
+
 .conference-logo {
   width: 190px;
   max-width: 42vw;
